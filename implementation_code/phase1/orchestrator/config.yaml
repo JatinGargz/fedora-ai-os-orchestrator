@@ -1,0 +1,25 @@
+orchestrator:
+  checkpoint_dir: "/tmp/aios/orchestrator"
+  max_concurrent_tasks: 5
+  default_timeout: 30
+
+gateway:
+  url: "http://localhost:8000"
+  timeout: 10
+
+agents:
+  - name: "linux-agent"
+    endpoint: "http://localhost:8001"
+    prefix: "linux"
+    trust_level: 1
+    capabilities: ["file_read", "file_write", "package_install", "shell_execute"]
+  - name: "github-agent"
+    endpoint: "http://localhost:8002"
+    prefix: "github"
+    trust_level: 0
+    capabilities: ["repo_list", "repo_clone"]
+  - name: "docs-agent"
+    endpoint: "http://localhost:8003"
+    prefix: "docs"
+    trust_level: 0
+    capabilities: ["search", "index"]
